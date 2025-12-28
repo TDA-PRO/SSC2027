@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSC BATCH 2027</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #0af;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .matrix-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.15;
+            z-index: 0;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 800px;
+            background-color: rgba(10, 10, 20, 0.85);
+            border: 1px solid #0af;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 0 25px rgba(0, 170, 255, 0.3),
+                        0 0 60px rgba(0, 170, 255, 0.1) inset;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #0af, transparent);
+        }
+        
+        .title {
+            font-size: 2.5rem;
+            color: #0ff;
+            text-shadow: 0 0 10px #0ff, 0 0 20px #0ff;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .title::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                transparent 0%,
+                rgba(255, 255, 255, 0.3) 50%,
+                transparent 100%
+            );
+            transform: rotate(30deg);
+            animation: shine 3s infinite linear;
+        }
+        
+        .creator-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .creator-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 10px;
+        }
+        
+        .creator-label {
+            font-size: 1.1rem;
+            color: #888;
+            white-space: nowrap;
+            min-width: 90px;
+            text-align: right;
+        }
+        
+        .creator {
+            display: inline-block;
+            font-size: 1.3rem;
+            color: #ff3399;
+            text-shadow: 0 0 8px #ff3399, 0 0 16px #ff3399;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 5px;
+            background-color: rgba(255, 51, 153, 0.08);
+            border: 1px solid rgba(255, 51, 153, 0.3);
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+            letter-spacing: 1px;
+        }
+        
+        .designer {
+            display: inline-block;
+            font-size: 1.3rem;
+            color: #33ff99;
+            text-shadow: 0 0 8px #33ff99, 0 0 16px #33ff99;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 5px;
+            background-color: rgba(51, 255, 153, 0.08);
+            border: 1px solid rgba(51, 255, 153, 0.3);
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+            letter-spacing: 1px;
+        }
+        
+        /* Shining animation for creator */
+        .creator::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                transparent 0%,
+                rgba(255, 255, 255, 0.4) 50%,
+                transparent 100%
+            );
+            transform: rotate(30deg);
+            animation: shine 4s infinite linear;
+            animation-delay: 0.5s;
+        }
+        
+        /* Shining animation for designer */
+        .designer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                transparent 0%,
+                rgba(255, 255, 255, 0.4) 50%,
+                transparent 100%
+            );
+            transform: rotate(30deg);
+            animation: shine 4s infinite linear;
+            animation-delay: 1s;
+        }
+        
+        .creator:hover {
+            background-color: rgba(255, 51, 153, 0.2);
+            box-shadow: 0 0 15px #ff3399, 0 0 30px #ff3399 inset;
+            transform: scale(1.05);
+        }
+        
+        .designer:hover {
+            background-color: rgba(51, 255, 153, 0.2);
+            box-shadow: 0 0 15px #33ff99, 0 0 30px #33ff99 inset;
+            transform: scale(1.05);
+        }
+        
+        .creator::before,
+        .designer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 20px;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.1);
+            filter: blur(5px);
+            transition: all 0.5s ease;
+        }
+        
+        .creator::before {
+            left: -30px;
+            transform: skewX(-15deg);
+        }
+        
+        .designer::before {
+            right: -30px;
+            transform: skewX(15deg);
+        }
+        
+        .creator:hover::before {
+            left: calc(100% + 30px);
+        }
+        
+        .designer:hover::before {
+            right: calc(100% + 30px);
+        }
+        
+        .creator-text, .designer-text {
+            display: inline-block;
+            position: relative;
+            z-index: 2;
+        }
+        
+        @keyframes shine {
+            0% {
+                left: -60%;
+            }
+            20% {
+                left: 100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+        
+        .passcode-box {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .passcode-label {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #0af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .passcode-input {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto 20px;
+            padding: 15px 20px;
+            font-size: 1.5rem;
+            background-color: rgba(0, 20, 40, 0.7);
+            border: 2px solid #0af;
+            border-radius: 5px;
+            color: #0ff;
+            text-align: center;
+            letter-spacing: 5px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .passcode-input:focus {
+            box-shadow: 0 0 15px #0af;
+            border-color: #0ff;
+        }
+        
+        .join-btn {
+            background: linear-gradient(45deg, #0a0, #0f0);
+            color: #000;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+        
+        .join-btn:hover {
+            background: linear-gradient(45deg, #0f0, #0a0);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+            transform: translateY(-3px);
+        }
+        
+        .join-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .join-btn:disabled {
+            background: linear-gradient(45deg, #333, #555);
+            color: #888;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+        
+        .hint {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #888;
+            font-style: italic;
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: rgba(0, 30, 60, 0.9);
+            color: #0ff;
+            padding: 15px 30px;
+            border-radius: 5px;
+            border: 1px solid #0af;
+            box-shadow: 0 0 15px rgba(0, 170, 255, 0.5);
+            font-size: 1.1rem;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.5s ease;
+            text-align: center;
+            max-width: 80%;
+        }
+        
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #666;
+            border-top: 1px solid rgba(0, 170, 255, 0.2);
+            padding-top: 20px;
+        }
+        
+        .access-note {
+            color: #f90;
+            margin-top: 10px;
+            font-size: 0.8rem;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .blink {
+            animation: blink 1.5s infinite;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                width: 95%;
+            }
+            
+            .title {
+                font-size: 1.8rem;
+            }
+            
+            .creator-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .creator-label {
+                text-align: center;
+                min-width: auto;
+                font-size: 1rem;
+            }
+            
+            .creator, .designer {
+                font-size: 1.1rem;
+                padding: 6px 12px;
+            }
+            
+            .passcode-input {
+                font-size: 1.2rem;
+                padding: 12px 15px;
+            }
+            
+            .join-btn {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .creator, .designer {
+                font-size: 1rem;
+                padding: 5px 10px;
+            }
+            
+            .creator-section {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix background effect -->
+    <canvas id="matrixCanvas" class="matrix-bg"></canvas>
+    
+    <div class="container">
+        <div class="header">
+            <h1 class="title blink">𝐒𝐬𝐜 𝐁𝐀𝐓𝐂𝐇 𝟐𝟎𝟐𝟕</h1>
+            <div class="creator-section">
+                <div class="creator-row">
+                    <span class="creator-label">DESIGN BY:</span>
+                    <div class="creator" id="creatorLink">
+                        <span class="creator-text">@𝑨𝑳𝑷𝑯𝑨 || Ꮋᴀsᴀɴ</span>
+                    </div>
+                </div>
+                <div class="creator-row">
+                    <span class="creator-label">CREATE BY:</span>
+                    <div class="designer" id="designerLink">
+                        <span class="designer-text">@RAJA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="passcode-box">
+            <label class="passcode-label" for="passcode">Enter Access Passcode</label>
+            <input type="password" id="passcode" class="passcode-input" placeholder="••••" maxlength="4">
+            <div class="hint">ACCESS ONLY STUDENT</div>
+            <button id="joinBtn" class="join-btn" disabled>
+                <i class="fas fa-sign-in-alt"></i> JOIN SECRET GROUP
+            </button>
+        </div>
+        
+        <div class="footer">
+            <div>Access Restricted to Authorized Personnel Only</div>
+            <div class="access-note">ACCESS ONLY FOR 𝐒𝐬𝐜 𝐁𝐀𝐓𝐂𝐇 𝟐𝟎𝟐𝟕</div>
+        </div>
+    </div>
+    
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Matrix background effect
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Set canvas dimensions
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        // Matrix characters
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$+-*/=%\"'#&_(),.;:?!\\|{}<>[]^~";
+        const charArray = chars.split("");
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        
+        // Create drops for each column
+        const drops = [];
+        for (let i = 0; i < columns; i++) {
+            drops[i] = Math.floor(Math.random() * canvas.height / fontSize);
+        }
+        
+        function drawMatrix() {
+            // Semi-transparent black rectangle to create trailing effect
+            ctx.fillStyle = "rgba(0, 0, 0, 0.04)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = "#0F0";
+            ctx.font = `${fontSize}px monospace`;
+            
+            // Draw characters
+            for (let i = 0; i < drops.length; i++) {
+                const text = charArray[Math.floor(Math.random() * charArray.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                // Reset drop to top when it reaches bottom or randomly
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                
+                drops[i]++;
+            }
+        }
+        
+        // Resize canvas when window resizes
+        window.addEventListener('resize', function() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        
+        // Initialize Matrix animation
+        setInterval(drawMatrix, 35);
+        
+        // DOM Elements
+        const creatorLink = document.getElementById('creatorLink');
+        const designerLink = document.getElementById('designerLink');
+        const passcodeInput = document.getElementById('passcode');
+        const joinBtn = document.getElementById('joinBtn');
+        const toast = document.getElementById('toast');
+        
+        // WhatsApp numbers
+        const creatorWhatsapp = "+8801618077279";
+        const designerWhatsapp = "+8801759939983";
+        const whatsappGroupLink = "https://chat.whatsapp.com/KtnIMl4eHOWLsjI9NXQmMi";
+        
+        // Correct passcode (case-insensitive)
+        const correctPasscode = "2027";
+        
+        // Creator link click event - redirect to WhatsApp
+        creatorLink.addEventListener('click', function() {
+            window.open(`https://wa.me/${creatorWhatsapp}`, '_blank');
+        });
+        
+        // Designer link click event - redirect to WhatsApp
+        designerLink.addEventListener('click', function() {
+            window.open(`https://wa.me/${designerWhatsapp}`, '_blank');
+        });
+        
+        // Passcode input event - enable/disable join button
+        passcodeInput.addEventListener('input', function() {
+            if (passcodeInput.value.length > 0) {
+                joinBtn.disabled = false;
+            } else {
+                joinBtn.disabled = true;
+            }
+            
+            // Show passcode as uppercase for visual consistency
+            passcodeInput.value = passcodeInput.value.toUpperCase();
+        });
+        
+        // Join button click event
+        joinBtn.addEventListener('click', function() {
+            const enteredPasscode = passcodeInput.value.toUpperCase();
+            
+            if (enteredPasscode === correctPasscode.toUpperCase()) {
+                // Success - show toast and redirect
+                showToast("𝐒𝐬𝐜 𝐁𝐀𝐓𝐂𝐇 𝟐𝟎𝟐𝟕 BY @RAJA", "success");
+                
+                // Redirect after a short delay
+                setTimeout(() => {
+                    window.open(whatsappGroupLink, '_blank');
+                }, 1500);
+            } else {
+                // Wrong passcode
+                showToast("ACCESS ONLY FOR 𝐒𝐬𝐜 𝐁𝐀𝐓𝐂𝐇 𝟐𝟎𝟐𝟕", "error");
+                passcodeInput.value = "";
+                joinBtn.disabled = true;
+                
+                // Add shake effect to input
+                passcodeInput.classList.add('shake');
+                setTimeout(() => {
+                    passcodeInput.classList.remove('shake');
+                }, 500);
+            }
+        });
+        
+        // Show toast message
+        function showToast(message, type) {
+            toast.textContent = message;
+            
+            // Set color based on type
+            if (type === "success") {
+                toast.style.backgroundColor = "rgba(0, 60, 30, 0.9)";
+                toast.style.color = "#0f0";
+                toast.style.borderColor = "#0f0";
+            } else {
+                toast.style.backgroundColor = "rgba(60, 0, 0, 0.9)";
+                toast.style.color = "#f00";
+                toast.style.borderColor = "#f00";
+            }
+            
+            toast.classList.add('show');
+            
+            // Hide toast after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Add shake animation CSS dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+            .shake {
+                animation: shake 0.5s ease;
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Allow Enter key to trigger join button
+        passcodeInput.addEventListener('keyup', function(event) {
+            if (event.key === 'Enter' && !joinBtn.disabled) {
+                joinBtn.click();
+            }
+        });
+        
+        // Add continuous glowing effect for creator and designer text
+        const style2 = document.createElement('style');
+        style2.textContent = `
+            @keyframes glow {
+                0%, 100% {
+                    text-shadow: 0 0 8px currentColor, 0 0 16px currentColor;
+                }
+                50% {
+                    text-shadow: 0 0 12px currentColor, 0 0 24px currentColor, 0 0 32px currentColor;
+                }
+            }
+            
+            .creator-text {
+                animation: glow 2s infinite alternate;
+            }
+            
+            .designer-text {
+                animation: glow 2s infinite alternate;
+                animation-delay: 1s;
+            }
+        `;
+        document.head.appendChild(style2);
+    </script>
+</body>
+</html>
